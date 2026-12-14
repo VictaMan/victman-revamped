@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { mediaOrigin } from "@/lib/media";
 import { site } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -16,8 +17,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const cloudinary = mediaOrigin();
+
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} antialiased`}>
+      <head>
+        {/* Warm Cloudinary before hero/poster requests (mobile LCP path). */}
+        <link rel="preconnect" href={cloudinary} crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href={cloudinary} />
+      </head>
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <Header />
         <main className="flex-1">{children}</main>

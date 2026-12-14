@@ -19,8 +19,8 @@ export function LazyVideo({
   eager?: boolean;
 }) {
   const resolvedSrc = mediaUrl(src);
-  // Poster attribute is a single URL (no srcset); ~display width of modality tiles.
-  const resolvedPoster = poster ? mediaUrl(poster, { width: 900 }) : undefined;
+  // Poster attribute is a single URL (no srcset); sized for phone + modest desktop tiles.
+  const resolvedPoster = poster ? mediaUrl(poster, { width: 720 }) : undefined;
   const ref = useRef<HTMLVideoElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -80,10 +80,10 @@ export function LazyVideo({
     return (
       <MediaImg
         src={poster}
-        width={900}
-        height={506}
-        sizes="(max-width: 640px) 100vw, 900px"
-        widths={[480, 720, 900]}
+        width={720}
+        height={405}
+        sizes="(max-width: 640px) 92vw, 560px"
+        widths={[400, 480, 720]}
         className={className}
         loading="lazy"
       />

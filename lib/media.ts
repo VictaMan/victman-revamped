@@ -4,10 +4,20 @@ const MEDIA_PREFIXES = ["/media/", "/hero/", "/clips/", "/about/"] as const;
 const DEFAULT_MEDIA_BASE = "https://res.cloudinary.com/equncevz";
 
 /** Default max width for delivery. Caps download size for full-bleed / hero tiles. */
-const DEFAULT_IMAGE_WIDTH = 1600;
+const DEFAULT_IMAGE_WIDTH = 1200;
 
-/** Widths used for responsive `srcSet` (mobile → desktop). */
-export const MEDIA_SRCSET_WIDTHS = [480, 720, 960, 1280, 1600] as const;
+/** Widths used for responsive `srcSet` (mobile → desktop). Includes ~400 for phone tiles. */
+export const MEDIA_SRCSET_WIDTHS = [400, 480, 720, 960, 1200] as const;
+
+/** Cloudinary origin for preconnect (no path). */
+export function mediaOrigin(): string {
+  const base = process.env.NEXT_PUBLIC_MEDIA_BASE || DEFAULT_MEDIA_BASE;
+  try {
+    return new URL(base).origin;
+  } catch {
+    return DEFAULT_MEDIA_BASE;
+  }
+}
 
 export type MediaUrlOptions = {
   /** Cloudinary `w_` in CSS pixels (images only). Clamped 64–2400. */

@@ -151,8 +151,8 @@ export function HeroCapture() {
           <video
             ref={videoRef}
             src={mediaUrl(VIDEO_SRC)}
-            // Single poster URL (no srcset on <video>); match ~900px desktop tile / phone width.
-            poster={mediaUrl(VIDEO_POSTER, { width: 900 })}
+            // Single poster URL (no srcset on <video>); ~2× phone tile / 1× desktop column.
+            poster={mediaUrl(VIDEO_POSTER, { width: 720 })}
             muted
             loop
             playsInline

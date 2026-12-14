@@ -444,10 +444,10 @@ export default function Home() {
                           ) : (
                             <MediaImg
                               src={m.media.src}
-                              width={900}
-                              height={675}
-                              sizes="(max-width: 1024px) 100vw, 900px"
-                              widths={[480, 720, 900]}
+                              width={720}
+                              height={540}
+                              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 100vw, 560px"
+                              widths={[400, 480, 720]}
                               className="media-vivid h-full w-full object-cover"
                             />
                           )}
