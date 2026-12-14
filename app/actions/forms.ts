@@ -1,5 +1,6 @@
 "use server";
 
+import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 import {
   partnerCaptureOptions,
   partnerDevices,
@@ -22,7 +23,7 @@ export type FormState = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const INDIAN_MOBILE_RE = /^(?:\+91)?[6-9]\d{9}$/;
+const PHONE_ERROR = "Enter a valid phone number for the selected country.";
 
 function str(formData: FormData, key: string): string {
   const value = formData.get(key);
@@ -54,28 +55,31 @@ function isHoneypotFilled(formData: FormData): boolean {
   return typeof website === "string" && website.trim().length > 0;
 }
 
-/** Strip spaces/+91 and return 10-digit local number, or "" if empty. */
-function toLocalPhone(raw: string): string {
-  const compact = raw.replace(/\s+/g, "");
-  if (!compact) return "";
-  return compact.replace(/^\+91/, "");
-}
-
-function normalizeIndianMobile(raw: string): string {
-  return raw.replace(/\s+/g, "");
+function splitPhone(e164: string): { phoneCode: string; phone: string } {
+  if (!e164) return { phoneCode: "", phone: "" };
+  try {
+    const parsed = parsePhoneNumber(e164);
+    if (!parsed) return { phoneCode: "", phone: e164 };
+    return {
+      phoneCode: `+${parsed.countryCallingCode}`,
+      phone: parsed.nationalNumber,
+    };
+  } catch {
+    return { phoneCode: "", phone: e164 };
+  }
 }
 
 async function deliver(form: "pilot" | "partner", fields: FormFields): Promise<boolean> {
   const name = typeof fields.fullName === "string" ? fields.fullName : "";
   const email = typeof fields.email === "string" ? fields.email : "";
   const phoneRaw = typeof fields.phone === "string" ? fields.phone : "";
-  const phone = toLocalPhone(phoneRaw);
+  const { phoneCode, phone } = splitPhone(phoneRaw);
 
   const payload =
     form === "pilot"
       ? {
           name,
-          phoneCode: "+91" as const,
+          phoneCode,
           phone,
           email,
           slug: "request-data",
@@ -93,7 +97,7 @@ async function deliver(form: "pilot" | "partner", fields: FormFields): Promise<b
         }
       : {
           name,
-          phoneCode: "+91" as const,
+          phoneCode,
           phone,
           email,
           slug: "collection-partners",
@@ -158,8 +162,7 @@ export async function submitPilotRequest(
   const errors: FormFieldErrors = {};
   const fullName = str(formData, "fullName");
   const email = str(formData, "email");
-  const phoneRaw = str(formData, "phone");
-  const phone = normalizeIndianMobile(phoneRaw);
+  const phone = str(formData, "phone");
   const company = str(formData, "company");
   const role = str(formData, "role");
   const dataType = str(formData, "dataType");
@@ -172,8 +175,8 @@ export async function submitPilotRequest(
   if (!fullName) errors.fullName = "Enter your full name.";
   if (!email) errors.email = "Enter your work email.";
   else if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
-  if (phoneRaw && !INDIAN_MOBILE_RE.test(phone)) {
-    errors.phone = "Enter a valid Indian mobile number (10 digits starting 6–9).";
+  if (phone && !isValidPhoneNumber(phone)) {
+    errors.phone = PHONE_ERROR;
   }
   if (!company) errors.company = "Enter your company.";
   if (!dataType) errors.dataType = "Select a data type.";
@@ -235,8 +238,7 @@ export async function submitPartnerRequest(
 
   const errors: FormFieldErrors = {};
   const fullName = str(formData, "fullName");
-  const phoneRaw = str(formData, "phone");
-  const phone = normalizeIndianMobile(phoneRaw);
+  const phone = str(formData, "phone");
   const email = str(formData, "email");
   const city = str(formData, "city");
   const languages = str(formData, "languages");
@@ -249,9 +251,9 @@ export async function submitPartnerRequest(
   const contactConsent = formData.get("contactConsent");
 
   if (!fullName) errors.fullName = "Enter your full name.";
-  if (!phoneRaw) errors.phone = "Enter your phone or WhatsApp number.";
-  else if (!INDIAN_MOBILE_RE.test(phone)) {
-    errors.phone = "Enter a valid Indian mobile number (10 digits starting 6–9).";
+  if (!phone) errors.phone = "Enter your phone or WhatsApp number.";
+  else if (!isValidPhoneNumber(phone)) {
+    errors.phone = PHONE_ERROR;
   }
   if (email && !EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
   if (!city) errors.city = "Enter your city.";

@@ -16,6 +16,7 @@ import {
   pilotVolumes,
 } from "@/lib/forms";
 import { mediaPlaceholderStripeStyle } from "@/components/MediaPlaceholder";
+import { PhoneField } from "@/components/PhoneField";
 import { mediaUrl } from "@/lib/media";
 
 type Tab = "data" | "partner";
@@ -171,20 +172,13 @@ function PilotForm() {
         </div>
 
         <div>
-          <label htmlFor={`${baseId}-phone`} className={labelClass}>
-            Phone / WhatsApp
-          </label>
-          <input
+          <PhoneField
             id={`${baseId}-phone`}
             name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="98765 43210"
+            label="Phone / WhatsApp"
             defaultValue={fieldValue(fields, "phone")}
-            aria-invalid={errors?.phone ? true : undefined}
-            aria-describedby={errors?.phone ? `${baseId}-phone-error` : undefined}
-            className={`${inputClass} ${inputH}`}
+            error={errors?.phone}
+            errorId={`${baseId}-phone-error`}
           />
           <FieldError id={`${baseId}-phone-error`} message={errors?.phone} />
         </div>
@@ -396,21 +390,14 @@ function PartnerForm() {
         </div>
 
         <div>
-          <label htmlFor={`${baseId}-phone`} className={labelClass}>
-            Phone / WhatsApp <span className="text-[#9f1239]">*</span>
-          </label>
-          <input
+          <PhoneField
             id={`${baseId}-phone`}
             name="phone"
-            type="tel"
+            label="Phone / WhatsApp"
             required
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="98765 43210"
             defaultValue={fieldValue(fields, "phone")}
-            aria-invalid={errors?.phone ? true : undefined}
-            aria-describedby={errors?.phone ? `${baseId}-phone-error` : undefined}
-            className={`${inputClass} ${inputH}`}
+            error={errors?.phone}
+            errorId={`${baseId}-phone-error`}
           />
           <FieldError id={`${baseId}-phone-error`} message={errors?.phone} />
         </div>
