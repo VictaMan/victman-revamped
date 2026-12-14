@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MediaAnnotations } from "@/components/core/MediaAnnotations";
+import { MediaImg } from "@/components/MediaImg";
 import { mediaUrl } from "@/lib/media";
 
 type LayerId = "raw" | "labels" | "steps" | "delivered";
@@ -150,14 +151,14 @@ export function LayeredCapture({ src, kind, poster }: LayeredCaptureProps) {
             className="media-vivid absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={mediaUrl(src, { width: 1400 })}
+          <MediaImg
+            src={src}
             alt="First-person view of gloved hands assembling an electronic housing"
             width={1400}
             height={1050}
+            sizes="(max-width: 1024px) 100vw, 720px"
             className="media-vivid absolute inset-0 h-full w-full object-cover"
-            decoding="async"
+            loading="eager"
           />
         )}
 

@@ -1,25 +1,40 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { home } from "@/lib/pages";
 import { modalities } from "@/lib/modalities";
 import { site } from "@/lib/site";
 import { HeroCapture } from "@/components/HeroCapture";
-import { PlaceMarquee } from "@/components/PlaceMarquee";
-import { Quality } from "@/components/Quality";
-import { WhatYouReceive } from "@/components/WhatYouReceive";
-import { Coverage } from "@/components/Coverage";
 import { HowItWorks } from "@/components/HowItWorks";
 import { InsideCapture } from "@/components/InsideCapture";
-import { Faq } from "@/components/Faq";
-import { StartHere } from "@/components/StartHere";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { LazyVideo } from "@/components/LazyVideo";
+import { MediaImg } from "@/components/MediaImg";
 import { ModalityAnnotations } from "@/components/ModalityAnnotations";
 import { DeskCapture } from "@/components/core/DeskCapture";
 import { LayeredCapture } from "@/components/LayeredCapture";
 import { organizationSchema, websiteSchema, serviceSchema, faqSchema } from "@/lib/schema";
-import { mediaUrl } from "@/lib/media";
+
+// Below-fold islands: split so initial JS/hydration work is smaller (UI unchanged).
+const PlaceMarquee = dynamic(() =>
+  import("@/components/PlaceMarquee").then((m) => ({ default: m.PlaceMarquee })),
+);
+const Quality = dynamic(() =>
+  import("@/components/Quality").then((m) => ({ default: m.Quality })),
+);
+const WhatYouReceive = dynamic(() =>
+  import("@/components/WhatYouReceive").then((m) => ({ default: m.WhatYouReceive })),
+);
+const Coverage = dynamic(() =>
+  import("@/components/Coverage").then((m) => ({ default: m.Coverage })),
+);
+const Faq = dynamic(() =>
+  import("@/components/Faq").then((m) => ({ default: m.Faq })),
+);
+const StartHere = dynamic(() =>
+  import("@/components/StartHere").then((m) => ({ default: m.StartHere })),
+);
 
 export const metadata: Metadata = {
   title: home.seoTitle,
@@ -355,7 +370,7 @@ export default function Home() {
 
       <section className="border-b border-line bg-paper py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <LayeredCapture src={mediaUrl("/hero/31.jpg")} kind="image" />
+          <LayeredCapture src="/hero/31.jpg" kind="image" />
         </div>
       </section>
 
@@ -442,15 +457,12 @@ export default function Home() {
                               className="media-vivid h-full w-full object-cover"
                             />
                           ) : (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={mediaUrl(m.media.src, { width: 1200 })}
-                              alt=""
+                            <MediaImg
+                              src={m.media.src}
                               width={1200}
                               height={900}
+                              sizes="(max-width: 1024px) 100vw, 560px"
                               className="media-vivid h-full w-full object-cover"
-                              loading="lazy"
-                              decoding="async"
                             />
                           )}
                           {m.media.kind !== "desk" && <ModalityAnnotations slug={m.slug} />}
