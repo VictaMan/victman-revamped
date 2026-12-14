@@ -91,10 +91,13 @@ export function StartHere() {
               <div className="relative aspect-[4/3] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={mediaUrl(c.image)}
+                  src={mediaUrl(c.image, { width: 800 })}
                   alt=""
+                  width={800}
+                  height={600}
                   className="media-vivid h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   loading="lazy"
+                  decoding="async"
                 />
                 <MediaAnnotations ratio={16 / 9} tag={c.tag} />
               </div>

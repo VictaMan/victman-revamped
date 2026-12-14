@@ -152,9 +152,12 @@ export function LayeredCapture({ src, kind, poster }: LayeredCaptureProps) {
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={mediaUrl(src)}
+            src={mediaUrl(src, { width: 1400 })}
             alt="First-person view of gloved hands assembling an electronic housing"
+            width={1400}
+            height={1050}
             className="media-vivid absolute inset-0 h-full w-full object-cover"
+            decoding="async"
           />
         )}
 

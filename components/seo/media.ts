@@ -17,6 +17,6 @@ export function seoVideo(
   if (!name) return undefined;
   return {
     src: mediaUrl(`/media/seo/${name}.mp4`),
-    poster: mediaUrl(`/media/seo/${name}.jpg`),
+    poster: mediaUrl(`/media/seo/${name}.jpg`, { width: 1280 }),
   };
 }

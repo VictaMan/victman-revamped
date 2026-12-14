@@ -76,7 +76,16 @@ export function LazyVideo({
 
   if (reduceMotion && resolvedPoster) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={resolvedPoster} alt="" className={className} />;
+    return (
+      <img
+        src={resolvedPoster}
+        alt=""
+        width={1280}
+        height={720}
+        className={className}
+        decoding="async"
+      />
+    );
   }
 
   if (eager) {

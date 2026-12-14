@@ -443,7 +443,15 @@ export default function Home() {
                             />
                           ) : (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={mediaUrl(m.media.src)} alt="" className="media-vivid h-full w-full object-cover" loading="lazy" />
+                            <img
+                              src={mediaUrl(m.media.src, { width: 1200 })}
+                              alt=""
+                              width={1200}
+                              height={900}
+                              className="media-vivid h-full w-full object-cover"
+                              loading="lazy"
+                              decoding="async"
+                            />
                           )}
                           {m.media.kind !== "desk" && <ModalityAnnotations slug={m.slug} />}
                           <div

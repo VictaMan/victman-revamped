@@ -151,7 +151,7 @@ export function HeroCapture() {
           <video
             ref={videoRef}
             src={mediaUrl(VIDEO_SRC)}
-            poster={mediaUrl(VIDEO_POSTER)}
+            poster={mediaUrl(VIDEO_POSTER, { width: 1280 })}
             muted
             loop
             playsInline

@@ -192,17 +192,38 @@ export function MediaAnnotations(
     const el = rootRef.current;
     if (!el) return;
 
-    const measure = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        setSize({ W: rect.width, H: rect.height });
-      }
+    let raf = 0;
+    const applySize = (W: number, H: number) => {
+      if (W <= 0 || H <= 0) return;
+      setSize((prev) => (prev && prev.W === W && prev.H === H ? prev : { W, H }));
     };
 
-    measure();
-    const ro = new ResizeObserver(measure);
+    const measureFromElement = () => {
+      // clientWidth/Height avoid a layout read via getBoundingClientRect when possible.
+      applySize(el.clientWidth, el.clientHeight);
+    };
+
+    const onResize: ResizeObserverCallback = (entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const box = entry.contentBoxSize?.[0];
+        if (box) {
+          applySize(box.inlineSize, box.blockSize);
+          return;
+        }
+        applySize(entry.contentRect.width, entry.contentRect.height);
+      });
+    };
+
+    measureFromElement();
+    const ro = new ResizeObserver(onResize);
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
   }, []);
 
   useEffect(() => {

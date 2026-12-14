@@ -14,17 +14,20 @@ function PlaceTile({ place }: { place: Place }) {
     <div className="relative aspect-video w-[min(78vw,360px)] shrink-0 overflow-hidden rounded-2xl bg-accent-tint">
       {place.clip && place.image ? (
         <LazyVideo
-          src={mediaUrl(place.clip)}
-          poster={mediaUrl(place.image)}
+          src={place.clip}
+          poster={mediaUrl(place.image, { width: 720 })}
           className="media-vivid h-full w-full object-cover"
         />
       ) : place.image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={mediaUrl(place.image)}
+          src={mediaUrl(place.image, { width: 720 })}
           alt=""
+          width={720}
+          height={405}
           className="media-vivid h-full w-full object-cover"
           loading="lazy"
+          decoding="async"
         />
       ) : null}
       {box && hasMedia ? (
