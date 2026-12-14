@@ -20,7 +20,7 @@ export function LazyVideo({
 }) {
   const resolvedSrc = mediaUrl(src);
   // Poster attribute is a single URL; keep it modest for tiles/modals.
-  const resolvedPoster = poster ? mediaUrl(poster, { width: 960 }) : undefined;
+  const resolvedPoster = poster ? mediaUrl(poster, { width: 720 }) : undefined;
   const ref = useRef<HTMLVideoElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
 
