@@ -264,3 +264,8 @@ h4 {
   }
 }
 
+.react-international-phone-flag-emoji {
+  display: inline-block;
+  object-fit: cover;
+}
+

@@ -1,6 +1,6 @@
 import { places, type Place } from "@/lib/places";
 import { LazyVideo } from "@/components/LazyVideo";
-import { mediaUrl } from "@/lib/media";
+import { MediaImg } from "@/components/MediaImg";
 
 // Shorter rows than before (6 tiles), so durations are scaled to keep the same drift speed.
 const durations = ["26s", "32s", "38s"] as const;
@@ -14,17 +14,18 @@ function PlaceTile({ place }: { place: Place }) {
     <div className="relative aspect-video w-[min(78vw,360px)] shrink-0 overflow-hidden rounded-2xl bg-accent-tint">
       {place.clip && place.image ? (
         <LazyVideo
-          src={mediaUrl(place.clip)}
-          poster={mediaUrl(place.image)}
+          src={place.clip}
+          poster={place.image}
           className="media-vivid h-full w-full object-cover"
         />
       ) : place.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={mediaUrl(place.image)}
-          alt=""
+        <MediaImg
+          src={place.image}
+          width={720}
+          height={405}
+          sizes="(max-width: 640px) 78vw, 360px"
+          widths={[360, 540, 720, 960]}
           className="media-vivid h-full w-full object-cover"
-          loading="lazy"
         />
       ) : null}
       {box && hasMedia ? (

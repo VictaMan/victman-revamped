@@ -1,4 +1,4 @@
-import { mediaUrl } from "@/lib/media";
+import { MediaImg } from "@/components/MediaImg";
 
 // Mock UIs for the four-step process. Decorative only (aria-hidden).
 
@@ -37,11 +37,13 @@ function PilotMock() {
       {pilotThumbs.map((src, i) => (
         <div key={src} className="relative overflow-hidden rounded-md bg-accent-tint">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={mediaUrl(src)}
-            alt=""
+          <MediaImg
+            src={src}
+            width={480}
+            height={360}
+            sizes="(max-width: 640px) 30vw, 120px"
+            widths={[240, 360, 480]}
             className="media-vivid h-full w-full object-cover"
-            loading="lazy"
           />
           {i === 0 ? (
             <span className="absolute bottom-1 left-1 rounded-full bg-accent px-1.5 py-0.5 text-[8px] font-semibold leading-none text-ink sm:text-[9px]">

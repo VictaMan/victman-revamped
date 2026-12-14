@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MediaAnnotations } from "@/components/core/MediaAnnotations";
-import { mediaUrl } from "@/lib/media";
+import { MediaImg } from "@/components/MediaImg";
 import { modalities } from "@/lib/modalities";
 
 // Four modality entry points for the home page. Custom collection is omitted.
@@ -89,12 +89,13 @@ export function StartHere() {
               className={`group flex flex-col overflow-hidden rounded-3xl ${c.tint} transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={mediaUrl(c.image)}
-                  alt=""
+                <MediaImg
+                  src={c.image}
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
+                  widths={[400, 600, 800, 960]}
                   className="media-vivid h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  loading="lazy"
                 />
                 <MediaAnnotations ratio={16 / 9} tag={c.tag} />
               </div>

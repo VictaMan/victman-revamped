@@ -42,9 +42,6 @@ yarn-error.log*
 next-env.d.ts
 media-src/
 
-# hand-pose offline script
-scripts/hand-pose/.venv/
-scripts/hand-pose/*.task
 
 
 # open-next / wrangler build output (legacy; ignore if present)

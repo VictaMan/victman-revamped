@@ -15,6 +15,8 @@ export const site = {
     youtube: "https://www.youtube.com/@victamanservicespvt.ltd.7437",
   },
   copyrightYear: 2026,
+  /** Google Analytics 4 measurement ID (public). */
+  gaId: "G-4S0Q2CYLPQ",
   ctas: {
     buyer: { label: "Request Data Collection", href: "/request-data#form" },
     partner: { label: "Become a Collection Partner", href: "/collection-partners#form" },
@@ -25,4 +27,5 @@ export const nav = [
   { label: "What we collect", href: "/data-collection" },
   { label: "Industries", href: "/industries" },
   { label: "How it works", href: "/data-operations" },
+  { label: "About", href: "/about" },
 ];
