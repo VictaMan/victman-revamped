@@ -25,4 +25,5 @@ export const nav = [
   { label: "What we collect", href: "/data-collection" },
   { label: "Industries", href: "/industries" },
   { label: "How it works", href: "/data-operations" },
+  { label: "About", href: "/about" },
 ];
