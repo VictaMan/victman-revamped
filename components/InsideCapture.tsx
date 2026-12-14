@@ -1,5 +1,5 @@
 import { MediaAnnotations } from "@/components/core/MediaAnnotations";
-import { mediaUrl } from "@/lib/media";
+import { MediaImg } from "@/components/MediaImg";
 
 const features = [
   {
@@ -68,11 +68,12 @@ function CaptureCard() {
     >
       <div className="relative aspect-video overflow-hidden bg-accent-tint">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={mediaUrl("/hero/12.jpg")}
-          alt=""
+        <MediaImg
+          src="/hero/12.jpg"
+          width={1200}
+          height={675}
+          sizes="(max-width: 1024px) 100vw, 560px"
           className="media-vivid h-full w-full object-cover"
-          loading="lazy"
         />
         <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-2.5 py-1 font-mono text-[11px] text-paper">
           <span className="h-1.5 w-1.5 rounded-full bg-red-500" />

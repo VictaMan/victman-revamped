@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MediaImg } from "@/components/MediaImg";
 import { mediaUrl } from "@/lib/media";
 
 // Plays muted only while the tile is in view; never autoplays with sound.
@@ -18,7 +19,8 @@ export function LazyVideo({
   eager?: boolean;
 }) {
   const resolvedSrc = mediaUrl(src);
-  const resolvedPoster = poster ? mediaUrl(poster) : undefined;
+  // Poster attribute is a single URL (no srcset); sized for phone + modest desktop tiles.
+  const resolvedPoster = poster ? mediaUrl(poster, { width: 720 }) : undefined;
   const ref = useRef<HTMLVideoElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -74,9 +76,18 @@ export function LazyVideo({
     };
   }, [reduceMotion, eager]);
 
-  if (reduceMotion && resolvedPoster) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={resolvedPoster} alt="" className={className} />;
+  if (reduceMotion && poster) {
+    return (
+      <MediaImg
+        src={poster}
+        width={720}
+        height={405}
+        sizes="(max-width: 640px) 92vw, 560px"
+        widths={[400, 480, 720]}
+        className={className}
+        loading="lazy"
+      />
+    );
   }
 
   if (eager) {

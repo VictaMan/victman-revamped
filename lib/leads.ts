@@ -1,5 +1,4 @@
-"use server";
-
+import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 import {
   partnerCaptureOptions,
   partnerDevices,
@@ -9,7 +8,6 @@ import {
 } from "@/lib/forms";
 
 export type FormFieldErrors = Record<string, string>;
-
 export type FormFields = Record<string, string | string[]>;
 
 export type FormState = {
@@ -17,19 +15,26 @@ export type FormState = {
   formError?: string;
   errors?: FormFieldErrors;
   fields?: FormFields;
-  /** Changes on each failed response so the client can remount with returned field values. */
   stamp?: string;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const INDIAN_MOBILE_RE = /^(?:\+91)?[6-9]\d{9}$/;
+const PHONE_ERROR = "Enter a valid phone number for the selected country.";
+
+export const LEADS_API_URL =
+  process.env.NEXT_PUBLIC_LEADS_API_URL?.trim() ||
+  "https://portal-bd-prod.earlyjobs.ai/api/public/blog-leads";
 
 function str(formData: FormData, key: string): string {
   const value = formData.get(key);
   return typeof value === "string" ? value.trim() : "";
 }
 
-function fieldsFromFormData(formData: FormData, keys: string[], multiKeys: string[] = []): FormFields {
+export function fieldsFromFormData(
+  formData: FormData,
+  keys: string[],
+  multiKeys: string[] = [],
+): FormFields {
   const fields: FormFields = {};
   for (const key of keys) {
     fields[key] = str(formData, key);
@@ -49,101 +54,110 @@ function fieldsFromFormData(formData: FormData, keys: string[], multiKeys: strin
   return fields;
 }
 
-function isHoneypotFilled(formData: FormData): boolean {
-  const website = formData.get("website");
-  return typeof website === "string" && website.trim().length > 0;
+function splitPhone(e164: string): { phoneCode: string; phone: string } {
+  if (!e164) return { phoneCode: "", phone: "" };
+  try {
+    const parsed = parsePhoneNumber(e164);
+    if (!parsed) return { phoneCode: "", phone: e164 };
+    return {
+      phoneCode: `+${parsed.countryCallingCode}`,
+      phone: parsed.nationalNumber,
+    };
+  } catch {
+    return { phoneCode: "", phone: e164 };
+  }
 }
 
-/** Strip spaces/+91 and return 10-digit local number, or "" if empty. */
-function toLocalPhone(raw: string): string {
-  const compact = raw.replace(/\s+/g, "");
-  if (!compact) return "";
-  return compact.replace(/^\+91/, "");
-}
+type LeadPayload = {
+  name: string;
+  phoneCode: string;
+  phone: string;
+  email: string;
+  slug: string;
+  intent: string;
+  origin: "victaman";
+  meta: Record<string, string | string[]>;
+};
 
-function normalizeIndianMobile(raw: string): string {
-  return raw.replace(/\s+/g, "");
-}
-
-async function deliver(form: "pilot" | "partner", fields: FormFields): Promise<boolean> {
+function pilotPayload(fields: FormFields): LeadPayload {
   const name = typeof fields.fullName === "string" ? fields.fullName : "";
   const email = typeof fields.email === "string" ? fields.email : "";
   const phoneRaw = typeof fields.phone === "string" ? fields.phone : "";
-  const phone = toLocalPhone(phoneRaw);
+  const { phoneCode, phone } = splitPhone(phoneRaw);
+  return {
+    name,
+    phoneCode,
+    phone,
+    email,
+    slug: "request-data",
+    intent: "request-data",
+    origin: "victaman",
+    meta: {
+      company: fields.company ?? "",
+      dataType: fields.dataType ?? "",
+      volume: fields.volume ?? "",
+      timeline: fields.timeline ?? "",
+      about: fields.about ?? "",
+    },
+  };
+}
 
-  const payload =
-    form === "pilot"
-      ? {
-          name,
-          phoneCode: "+91" as const,
-          phone,
-          email,
-          slug: "request-data",
-          intent: "request-data-pilot",
-          origin: "victaman" as const,
-          meta: {
-            company: fields.company ?? "",
-            role: fields.role ?? "",
-            dataType: fields.dataType ?? "",
-            languages: fields.languages ?? "",
-            volume: fields.volume ?? "",
-            timeline: fields.timeline ?? "",
-            about: fields.about ?? "",
-          },
-        }
-      : {
-          name,
-          phoneCode: "+91" as const,
-          phone,
-          email,
-          slug: "collection-partners",
-          intent: "become-collection-partner",
-          origin: "victaman" as const,
-          meta: {
-            city: fields.city ?? "",
-            languages: fields.languages ?? "",
-            capture: fields.capture ?? [],
-            device: fields.device ?? "",
-          },
-        };
+function partnerPayload(fields: FormFields): LeadPayload {
+  const name = typeof fields.fullName === "string" ? fields.fullName : "";
+  const email = typeof fields.email === "string" ? fields.email : "";
+  const phoneRaw = typeof fields.phone === "string" ? fields.phone : "";
+  const { phoneCode, phone } = splitPhone(phoneRaw);
+  return {
+    name,
+    phoneCode,
+    phone,
+    email,
+    slug: "collection-partners",
+    intent: "collection-partners",
+    origin: "victaman",
+    meta: {
+      city: fields.city ?? "",
+      languages: fields.languages ?? "",
+      capture: fields.capture ?? [],
+      device: fields.device ?? "",
+    },
+  };
+}
 
-  const url = process.env.LEADS_API_URL;
-  if (!url) {
-    if (process.env.NODE_ENV === "production") return false;
-    console.info("[victaman form]", payload);
-    return true;
-  }
-
+async function postLead(payload: LeadPayload): Promise<boolean> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
-
   try {
-    const res = await fetch(url, {
+    if (process.env.NODE_ENV !== "production") {
+      console.info("[victaman] posting lead →", LEADS_API_URL, payload);
+    }
+    const res = await fetch(LEADS_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
+    if (process.env.NODE_ENV !== "production") {
+      console.info("[victaman] lead response", res.status, res.ok);
+    }
     return res.ok;
-  } catch {
+  } catch (err) {
+    if (process.env.NODE_ENV !== "production") {
+      console.error("[victaman] lead post failed", err);
+    }
     return false;
   } finally {
     clearTimeout(timer);
   }
 }
 
-export async function submitPilotRequest(
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function submitPilotLead(formData: FormData): Promise<FormState> {
   const fieldKeys = [
     "fullName",
     "email",
     "phone",
     "company",
-    "role",
     "dataType",
-    "languages",
     "volume",
     "timeline",
     "about",
@@ -151,19 +165,12 @@ export async function submitPilotRequest(
   ];
   const fields = fieldsFromFormData(formData, fieldKeys);
 
-  if (isHoneypotFilled(formData)) {
-    return { success: true };
-  }
-
   const errors: FormFieldErrors = {};
   const fullName = str(formData, "fullName");
   const email = str(formData, "email");
-  const phoneRaw = str(formData, "phone");
-  const phone = normalizeIndianMobile(phoneRaw);
+  const phone = str(formData, "phone");
   const company = str(formData, "company");
-  const role = str(formData, "role");
   const dataType = str(formData, "dataType");
-  const languages = str(formData, "languages");
   const volume = str(formData, "volume");
   const timeline = str(formData, "timeline");
   const about = str(formData, "about");
@@ -172,8 +179,8 @@ export async function submitPilotRequest(
   if (!fullName) errors.fullName = "Enter your full name.";
   if (!email) errors.email = "Enter your work email.";
   else if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
-  if (phoneRaw && !INDIAN_MOBILE_RE.test(phone)) {
-    errors.phone = "Enter a valid Indian mobile number (10 digits starting 6–9).";
+  if (phone && !isValidPhoneNumber(phone)) {
+    errors.phone = PHONE_ERROR;
   }
   if (!company) errors.company = "Enter your company.";
   if (!dataType) errors.dataType = "Select a data type.";
@@ -196,19 +203,19 @@ export async function submitPilotRequest(
     return { success: false, errors, fields, stamp: new Date().toISOString() };
   }
 
-  const delivered = await deliver("pilot", {
-    fullName,
-    email,
-    phone,
-    company,
-    role,
-    dataType,
-    languages,
-    volume,
-    timeline,
-    about,
-    contactConsent: "yes",
-  });
+  const delivered = await postLead(
+    pilotPayload({
+      fullName,
+      email,
+      phone,
+      company,
+      dataType,
+      volume,
+      timeline,
+      about,
+      contactConsent: "yes",
+    }),
+  );
 
   if (!delivered) {
     return {
@@ -222,21 +229,21 @@ export async function submitPilotRequest(
   return { success: true };
 }
 
-export async function submitPartnerRequest(
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
-  const fieldKeys = ["fullName", "phone", "email", "city", "languages", "device", "contactConsent"];
+export async function submitPartnerLead(formData: FormData): Promise<FormState> {
+  const fieldKeys = [
+    "fullName",
+    "phone",
+    "email",
+    "city",
+    "languages",
+    "device",
+    "contactConsent",
+  ];
   const fields = fieldsFromFormData(formData, fieldKeys, ["capture"]);
-
-  if (isHoneypotFilled(formData)) {
-    return { success: true };
-  }
 
   const errors: FormFieldErrors = {};
   const fullName = str(formData, "fullName");
-  const phoneRaw = str(formData, "phone");
-  const phone = normalizeIndianMobile(phoneRaw);
+  const phone = str(formData, "phone");
   const email = str(formData, "email");
   const city = str(formData, "city");
   const languages = str(formData, "languages");
@@ -249,9 +256,9 @@ export async function submitPartnerRequest(
   const contactConsent = formData.get("contactConsent");
 
   if (!fullName) errors.fullName = "Enter your full name.";
-  if (!phoneRaw) errors.phone = "Enter your phone or WhatsApp number.";
-  else if (!INDIAN_MOBILE_RE.test(phone)) {
-    errors.phone = "Enter a valid Indian mobile number (10 digits starting 6–9).";
+  if (!phone) errors.phone = "Enter your phone or WhatsApp number.";
+  else if (!isValidPhoneNumber(phone)) {
+    errors.phone = PHONE_ERROR;
   }
   if (email && !EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
   if (!city) errors.city = "Enter your city.";
@@ -273,16 +280,18 @@ export async function submitPartnerRequest(
     return { success: false, errors, fields, stamp: new Date().toISOString() };
   }
 
-  const delivered = await deliver("partner", {
-    fullName,
-    phone,
-    email,
-    city,
-    languages,
-    capture,
-    device,
-    contactConsent: "yes",
-  });
+  const delivered = await postLead(
+    partnerPayload({
+      fullName,
+      phone,
+      email,
+      city,
+      languages,
+      capture,
+      device,
+      contactConsent: "yes",
+    }),
+  );
 
   if (!delivered) {
     return {

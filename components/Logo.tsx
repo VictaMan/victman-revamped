@@ -7,7 +7,7 @@ export function Logo({ className = "" }: { className?: string }) {
     <span className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" className="h-8 w-auto" />
+        <img src={src} alt="" width={32} height={32} className="h-8 w-auto" decoding="async" />
       ) : (
         <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="var(--color-accent)" />

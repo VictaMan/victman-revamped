@@ -4,25 +4,28 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "seed:pages": "python3 -I scripts/seo/build_seo_pages.py",
-    "release:preview": "node scripts/release-preview.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "upload:media": "node scripts/upload-cloudinary.mjs"
+    "lint": "eslint"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
+  ],
   "dependencies": {
+    "libphonenumber-js": "^1.13.18",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-international-phone": "^4.8.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "cloudinary": "^2.11.0",
-    "dotenv": "^17.4.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
