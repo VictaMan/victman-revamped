@@ -1,13 +1,18 @@
 "use client";
 
-import { useActionState, useEffect, useId, useState } from "react";
-import { useFormStatus } from "react-dom";
 import {
-  submitPartnerRequest,
-  submitPilotRequest,
+  useEffect,
+  useId,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
+import {
+  submitPartnerLead,
+  submitPilotLead,
   type FormFields,
   type FormState,
-} from "@/app/actions/forms";
+} from "@/lib/leads";
 import {
   partnerCaptureOptions,
   partnerDevices,
@@ -39,21 +44,6 @@ function fieldList(fields: FormFields | undefined, key: string): string[] {
   return Array.isArray(value) ? value : [];
 }
 
-function Honeypot({ id }: { id: string }) {
-  return (
-    <div className="sr-only" aria-hidden="true">
-      <label htmlFor={id}>Website</label>
-      <input
-        id={id}
-        type="text"
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-      />
-    </div>
-  );
-}
-
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
@@ -63,8 +53,53 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-function SubmitButton({ label }: { label: string }) {
-  const { pending } = useFormStatus();
+function ChoiceChips({
+  name,
+  label,
+  options,
+  required,
+  defaultValue,
+  error,
+  errorId,
+}: {
+  name: string;
+  label: ReactNode;
+  options: readonly string[];
+  required?: boolean;
+  defaultValue?: string;
+  error?: string;
+  errorId?: string;
+}) {
+  return (
+    <fieldset
+      aria-required={required || undefined}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error && errorId ? errorId : undefined}
+    >
+      <legend className={labelClass}>{label}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((opt) => (
+          <label key={opt} className="cursor-pointer">
+            <input
+              type="radio"
+              name={name}
+              value={opt}
+              required={required}
+              defaultChecked={defaultValue === opt}
+              className="peer sr-only"
+            />
+            <span className="inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40 peer-hover:bg-sand">
+              {opt}
+            </span>
+          </label>
+        ))}
+      </div>
+      {errorId ? <FieldError id={errorId} message={error} /> : null}
+    </fieldset>
+  );
+}
+
+function SubmitButton({ label, pending }: { label: string; pending: boolean }) {
   return (
     <button
       type="submit"
@@ -115,10 +150,23 @@ function SuccessPanel({ message }: { message: string }) {
 }
 
 function PilotForm() {
-  const [state, action] = useActionState(submitPilotRequest, initialState);
+  const [state, setState] = useState<FormState>(initialState);
+  const [pending, setPending] = useState(false);
   const baseId = useId();
   const fields = state.fields;
   const errors = state.errors;
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    setPending(true);
+    try {
+      const next = await submitPilotLead(new FormData(event.currentTarget));
+      setState(next);
+    } finally {
+      setPending(false);
+    }
+  }
 
   if (state.success) {
     return (
@@ -129,11 +177,10 @@ function PilotForm() {
   return (
     <form
       key={state.stamp ?? "pilot-new"}
-      action={action}
+      onSubmit={onSubmit}
       noValidate
       className="relative"
     >
-      <Honeypot id={`${baseId}-website`} />
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-1">
           <label htmlFor={`${baseId}-fullName`} className={labelClass}>
@@ -201,98 +248,42 @@ function PilotForm() {
           <FieldError id={`${baseId}-company-error`} message={errors?.company} />
         </div>
 
-        <div>
-          <label htmlFor={`${baseId}-role`} className={labelClass}>
-            Role
-          </label>
-          <input
-            id={`${baseId}-role`}
-            name="role"
-            type="text"
-            autoComplete="organization-title"
-            defaultValue={fieldValue(fields, "role")}
-            className={`${inputClass} ${inputH}`}
-          />
-        </div>
-
-        <div>
-          <label htmlFor={`${baseId}-dataType`} className={labelClass}>
-            Data type <span className="text-[#9f1239]">*</span>
-          </label>
-          <select
-            id={`${baseId}-dataType`}
+        <div className="sm:col-span-2">
+          <ChoiceChips
             name="dataType"
+            label={
+              <>
+                Data type <span className="text-[#9f1239]">*</span>
+              </>
+            }
+            options={pilotDataTypes}
             required
             defaultValue={fieldValue(fields, "dataType")}
-            aria-invalid={errors?.dataType ? true : undefined}
-            aria-describedby={errors?.dataType ? `${baseId}-dataType-error` : undefined}
-            className={`${inputClass} ${inputH}`}
-          >
-            <option value="">Select…</option>
-            {pilotDataTypes.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-          <FieldError id={`${baseId}-dataType-error`} message={errors?.dataType} />
-        </div>
-
-        <div>
-          <label htmlFor={`${baseId}-languages`} className={labelClass}>
-            Languages or regions
-          </label>
-          <input
-            id={`${baseId}-languages`}
-            name="languages"
-            type="text"
-            defaultValue={fieldValue(fields, "languages")}
-            className={`${inputClass} ${inputH}`}
+            error={errors?.dataType}
+            errorId={`${baseId}-dataType-error`}
           />
         </div>
 
-        <div>
-          <label htmlFor={`${baseId}-volume`} className={labelClass}>
-            Volume
-          </label>
-          <select
-            id={`${baseId}-volume`}
+        <div className="sm:col-span-2">
+          <ChoiceChips
             name="volume"
+            label="Volume"
+            options={pilotVolumes}
             defaultValue={fieldValue(fields, "volume")}
-            aria-invalid={errors?.volume ? true : undefined}
-            aria-describedby={errors?.volume ? `${baseId}-volume-error` : undefined}
-            className={`${inputClass} ${inputH}`}
-          >
-            <option value="">Select…</option>
-            {pilotVolumes.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-          <FieldError id={`${baseId}-volume-error`} message={errors?.volume} />
+            error={errors?.volume}
+            errorId={`${baseId}-volume-error`}
+          />
         </div>
 
-        <div>
-          <label htmlFor={`${baseId}-timeline`} className={labelClass}>
-            Timeline
-          </label>
-          <select
-            id={`${baseId}-timeline`}
+        <div className="sm:col-span-2">
+          <ChoiceChips
             name="timeline"
+            label="Timeline"
+            options={pilotTimelines}
             defaultValue={fieldValue(fields, "timeline")}
-            aria-invalid={errors?.timeline ? true : undefined}
-            aria-describedby={errors?.timeline ? `${baseId}-timeline-error` : undefined}
-            className={`${inputClass} ${inputH}`}
-          >
-            <option value="">Select…</option>
-            {pilotTimelines.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-          <FieldError id={`${baseId}-timeline-error`} message={errors?.timeline} />
+            error={errors?.timeline}
+            errorId={`${baseId}-timeline-error`}
+          />
         </div>
 
         <div className="sm:col-span-2">
@@ -345,18 +336,31 @@ function PilotForm() {
       ) : null}
 
       <div className="mt-6">
-        <SubmitButton label="Request Data Collection" />
+        <SubmitButton label="Request Data Collection" pending={pending} />
       </div>
     </form>
   );
 }
 
 function PartnerForm() {
-  const [state, action] = useActionState(submitPartnerRequest, initialState);
+  const [state, setState] = useState<FormState>(initialState);
+  const [pending, setPending] = useState(false);
   const baseId = useId();
   const fields = state.fields;
   const errors = state.errors;
   const selectedCapture = fieldList(fields, "capture");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    setPending(true);
+    try {
+      const next = await submitPartnerLead(new FormData(event.currentTarget));
+      setState(next);
+    } finally {
+      setPending(false);
+    }
+  }
 
   if (state.success) {
     return <SuccessPanel message="Thanks, we'll reach out on WhatsApp" />;
@@ -365,11 +369,10 @@ function PartnerForm() {
   return (
     <form
       key={state.stamp ?? "partner-new"}
-      action={action}
+      onSubmit={onSubmit}
       noValidate
       className="relative"
     >
-      <Honeypot id={`${baseId}-website`} />
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${baseId}-fullName`} className={labelClass}>
@@ -478,25 +481,14 @@ function PartnerForm() {
         </fieldset>
 
         <div className="sm:col-span-2">
-          <label htmlFor={`${baseId}-device`} className={labelClass}>
-            Device
-          </label>
-          <select
-            id={`${baseId}-device`}
+          <ChoiceChips
             name="device"
+            label="Device"
+            options={partnerDevices}
             defaultValue={fieldValue(fields, "device")}
-            aria-invalid={errors?.device ? true : undefined}
-            aria-describedby={errors?.device ? `${baseId}-device-error` : undefined}
-            className={`${inputClass} ${inputH}`}
-          >
-            <option value="">Select…</option>
-            {partnerDevices.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-          <FieldError id={`${baseId}-device-error`} message={errors?.device} />
+            error={errors?.device}
+            errorId={`${baseId}-device-error`}
+          />
         </div>
 
         <div className="sm:col-span-2">
@@ -531,7 +523,7 @@ function PartnerForm() {
       ) : null}
 
       <div className="mt-6">
-        <SubmitButton label="Become a Collection Partner" />
+        <SubmitButton label="Become a Collection Partner" pending={pending} />
       </div>
     </form>
   );
