@@ -154,9 +154,10 @@ export function LayeredCapture({ src, kind, poster }: LayeredCaptureProps) {
           <MediaImg
             src={src}
             alt="First-person view of gloved hands assembling an electronic housing"
-            width={1400}
-            height={1050}
-            sizes="(max-width: 1024px) 100vw, 720px"
+            width={960}
+            height={720}
+            sizes="(max-width: 1024px) 100vw, 900px"
+            widths={[480, 720, 900, 960]}
             className="media-vivid absolute inset-0 h-full w-full object-cover"
             loading="eager"
           />
