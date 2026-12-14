@@ -1,5 +1,5 @@
 // Typed access to the SEO sheet pages: content/pages/<kind>/<slug>.json, written by
-// `npm run seed:pages` (scripts/seo/build_seo_pages.py) from
+// victaman-seo-tools/build_seo_pages.py (kept outside this repo) from
 // data/seo/Victaman_500_Page_SEO_Master_v2.xlsx. The files come in through the generated
 // manifest.ts (static imports), so `next dev` picks up a re-seed without a restart.
 // Server-only: never import this from a client component.

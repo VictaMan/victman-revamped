@@ -42,15 +42,15 @@ The ~485 category, industry, task, data type, location and solution pages are ge
 `components/seo/templates/`.
 
 ```bash
-npm run seed:pages                    # upsert one JSON file per sheet row into content/pages/
-npm run seed:pages -- --per-type 40   # turn on more rows per template
-npm run seed:pages -- --all           # every row live
-npm run seed:pages -- --prune         # also delete files whose row left the sheet
+python3 -I ../victaman-seo-tools/build_seo_pages.py                    # upsert one JSON file per sheet row into content/pages/
+python3 -I ../victaman-seo-tools/build_seo_pages.py --per-type 40   # turn on more rows per template
+python3 -I ../victaman-seo-tools/build_seo_pages.py --all           # every row live
+python3 -I ../victaman-seo-tools/build_seo_pages.py --prune         # also delete files whose row left the sheet
 ```
 
 - Re-running is safe: it prints created / updated / unchanged counts and only rewrites changed files.
   Rows missing a required field (URL, page name, SEO title, meta description, H1, sections) are skipped with a warning.
-- To update the copy, replace the xlsx (same tabs and columns) and run `npm run seed:pages`. Requires Python 3 (standard library only).
+- To update the copy, replace the xlsx (same tabs and columns) and run `python3 -I ../victaman-seo-tools/build_seo_pages.py` from the repo root (the script lives outside this repo). Requires Python 3 (standard library only).
 - Which rows are live (routed, in the sitemap, linked from other pages) is set in `data/seo/seed-config.json`
   (`perType`, plus `include` / `exclude` lists of paths). Links to rows that aren't live render as plain text.
 - Section order and H2s come from the sheet's "Suggested page sections"; each template maps a section to its layout
