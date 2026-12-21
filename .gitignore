@@ -52,3 +52,4 @@ media-src/
 /media-tracked
 .image-pipeline/
 __pycache__/
+gcs-service-account.json
