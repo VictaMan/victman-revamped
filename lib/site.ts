@@ -4,7 +4,7 @@ export const site = {
   legalName: "Victaman Services Pvt. Ltd.",
   cin: "U93090KA2018PTC119862",
   url: "https://www.victaman.com",
-  email: "info@victaman.com",
+  email: "hello@victaman.com",
   locality: "Bengaluru",
   region: "Karnataka",
   country: "IN",
