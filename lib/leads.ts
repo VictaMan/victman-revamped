@@ -220,7 +220,7 @@ export async function submitPilotLead(formData: FormData): Promise<FormState> {
   if (!delivered) {
     return {
       success: false,
-      formError: "Something went wrong, please email info@victaman.com",
+      formError: "Something went wrong, please email hello@victaman.com",
       fields,
       stamp: new Date().toISOString(),
     };
@@ -296,7 +296,7 @@ export async function submitPartnerLead(formData: FormData): Promise<FormState> 
   if (!delivered) {
     return {
       success: false,
-      formError: "Something went wrong, please email info@victaman.com",
+      formError: "Something went wrong, please email hello@victaman.com",
       fields,
       stamp: new Date().toISOString(),
     };

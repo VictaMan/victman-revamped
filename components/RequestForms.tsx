@@ -144,7 +144,7 @@ function SuccessPanel({ message }: { message: string }) {
     <div role="status" aria-live="polite">
       <p className="text-xl font-semibold text-ink">{message}</p>
       {/* TODO(victaman): confirm response times */}
-      <p className="mt-3 text-muted">We&apos;ll follow up from info@victaman.com.</p>
+      <p className="mt-3 text-muted">We&apos;ll follow up from hello@victaman.com.</p>
     </div>
   );
 }
