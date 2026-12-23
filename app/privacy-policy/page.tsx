@@ -10,88 +10,118 @@ export const metadata: Metadata = {
 
 const sections: LegalSection[] = [
   {
-    heading: "Who we are",
+    heading: "1. Introduction, Scope, and Legal Roles",
     body: [
-      `${site.legalName} (“Victaman”, “we”, “us”) is an Indian company based in Bengaluru, India. We collect real-world AI training data — including video, speech, images and screen recordings — from consenting contributors and deliver datasets to AI teams.`,
-      `This Privacy Policy explains how we handle personal data in connection with our website, enquiry forms and data-collection work. It is a general summary under India’s Digital Personal Data Protection Act, 2023 (DPDP Act) and is not legal advice.`,
+      "Victaman Services Private Limited (\"Victaman\", \"we\", \"us\", or \"our\"), based in Bengaluru, India, operates https://www.victaman.com/ and conducts custom, consented real-world AI training data collection across India—spanning egocentric and exocentric video, Indian-language speech, images, desk and screen workflows, and robotics demonstrations—for AI and robotics organizations.",
+      "This Privacy Policy governs personal data processed in connection with our website, inquiry and partner registration portals, hardware-facilitated capture operations, quality assurance workflows, and enterprise dataset delivery (collectively, the \"Services\"). It applies to Website Visitors, individual Contributors, Supply Partners (collection agencies and staffing partners), and Enterprise Clients (buyers and business contacts).",
+      "Under India's Digital Personal Data Protection Act, 2023 (\"DPDP Act\"), Victaman acts as a Data Fiduciary (and as a Data Controller under international frameworks such as the EU/UK GDPR) when determining the purposes and means of processing personal data. Where we collect or process personal data strictly under an Enterprise Client's documented instructions pursuant to a Data Processing Addendum, we act as a Data Processor.",
     ],
   },
   {
-    heading: "What we collect",
+    heading: "2. Categories of Personal Data We Collect",
     body: [
-      "Website visitors. When you browse our site we may collect technical information such as IP address, device and browser type, pages viewed and approximate location derived from IP. See Cookies and analytics below.",
-      "Buyers and enquirers. If you fill in a form or email us, we collect the contact details and project information you provide — typically name, organisation, email, phone (if given) and the content of your enquiry.",
-      "Collection partners and contributors. When you register or take part in a project we may collect identity and contact details, payment details needed for payouts, and the recordings and related metadata you contribute (for example video, audio, images, screen recordings and task notes).",
-      "We only collect what is needed for the purpose at hand. We do not ask for more sensitive information than a project requires.",
+      "We collect only data proportionate to the relevant purpose across our user groups:",
+      {
+        items: [
+          "**Website Visitors:** Technical and browsing data including IP address, browser and device type, operating system, pages viewed, referral URLs, and approximate IP-derived location. We also log essential security telemetry and optional analytics preferences as described in Section 11.",
+          "**Enterprise Buyers and Business Enquirers:** Contact and project scoping information submitted via forms or email, including name, company, job title, business email, phone number, and dataset specifications.",
+          "**Collection Partners and Contributors:** Identity, contact, and payout banking details, alongside contributed recordings and project metadata. Specifically, this includes: (a) KYC/KYB onboarding documentation (government ID, date of birth for 18+ age verification, tax/GST and business registration records, signed agreements, and verifiable consent records); (b) serialized hardware custody and operational logs (assigned smartphones, stereo cameras, mounts, daily check-in/check-out records, QA scores, and task verification timestamps); and (c) consented AI capture modalities—including egocentric/exocentric video, audio/speech, images, screen recordings with mouse/keyboard event logs, handwriting/document samples, robotics demonstrations, and non-personal sensor/IMU telemetry.",
+        ],
+      },
     ],
   },
   {
-    heading: "How we use it",
+    heading: "3. How We Use Personal Data and Lawful Bases",
     body: [
-      "We use personal data to operate and improve the website; respond to enquiries; register and communicate with partners; run consented data-collection projects; process payouts; deliver agreed datasets to buyers; meet legal and contractual obligations; and protect our rights and the security of our systems.",
-      "Recordings contributed for a project are used to build the datasets described in that project’s brief and consent materials, and for related quality, redaction and delivery work.",
+      "We use personal data to operate and improve our website, respond to buyer and partner inquiries, onboard and communicate with collection partners, execute consented data-collection projects, perform quality assurance and redaction, process payouts, deliver agreed datasets to Enterprise Clients, fulfill legal and contractual obligations, and protect system security.",
+      "We additionally process operational data to verify contributor eligibility (18+), track serialized field equipment custody, audit verified QA data volumes for monthly settlements, prevent fraudulent or duplicate submissions, and maintain tamper-evident consent provenance records.",
+      "Lawful Bases: Under the DPDP Act, 2023, we rely on explicit, informed consent—particularly before capturing any contributor media—and statutorily permitted legitimate uses (such as voluntary service requests, statutory compliance, and applicable engagement contexts). Where international laws (such as GDPR) apply, our lawful bases additionally include performance of a contract, compliance with legal obligations, and legitimate business interests that do not override individual rights.",
     ],
   },
   {
-    heading: "Legal basis",
+    heading: "4. Privacy-by-Design, Redaction, and Desk-Work Safeguards",
     body: [
-      "Under the DPDP Act we process personal data with consent where required, and for other legitimate uses permitted by law — for example to provide a service you have requested, to meet a legal obligation, or for employment-related purposes where applicable.",
-      "For collection partners and contributors, recording and use of contributed media is based on informed consent given before capture, as described in our Consent and data rights page.",
+      "The following technical and organizational measures apply across all capture workflows:",
+      {
+        items: [
+          "**Separation of Identity and Training Data:** Contributor KYC, tax, and payout records are segregated from AI training datasets and linked solely via pseudonymized internal identifiers (such as participant_id and consent_record_id).",
+          "**Bystander & Property-Owner Protections:** Field capture protocols require appropriate location permissions (capture_location_permission) for homes, shops, workshops, and workplaces. Where project specifications or privacy rules require it, our QA pipeline applies automated and human-in-the-loop blurring or redaction of incidental bystander faces, license plates, identity documents, and sensitive screens.",
+          "**Desk & Screen Workflow Safeguards:** For computer, form, and document capture tasks, Victaman mandates the use of dedicated test accounts, synthetic or sample documents, or protocol-level redaction so that real third-party customer or confidential personal data is not captured.",
+          "**Prohibition on Re-Identification:** Enterprise Clients receiving de-identified or anonymized datasets are contractually barred from attempting to re-identify any individual.",
+        ],
+      },
     ],
   },
   {
-    heading: "Sharing",
+    heading: "5. How We Share Personal Data",
     body: [
-      "With buyers: personal data that forms part of an agreed dataset (including contributed recordings and related metadata) is shared only as set out in the project brief and consent materials.",
-      "With service providers: we may use contracted providers for hosting, communications, payments and similar operations. They must process data only on our instructions and under appropriate safeguards.",
-      "When required by law: we may disclose information if a competent authority or court requires it, or to establish, exercise or defend legal claims.",
-      "We do not sell personal data.",
+      "We share personal data only within defined safeguards: with Enterprise Buyers strictly in accordance with project briefs, consent notices, and dataset agreements; with contracted service providers (cloud hosting, encrypted storage, communications, QA tooling, payments) bound by confidentiality and data-processing obligations; and with courts or regulators where legally required or to defend legal claims.",
+      "Clarified Commercial & Operational Disclosures: Victaman never sells website visitor or business contact information to data brokers or advertising networks. Consented AI training datasets are licensed and delivered exclusively to vetted Enterprise Clients within the scope of explicit contributor consent and binding data protection agreements. Where a Contributor works through an authorized Supply Partner agency, shift status, QA acceptance, and settlement metadata may be shared with that agency to coordinate operations and payouts. Data may also be transferred in connection with a corporate merger, acquisition, or asset sale subject to equivalent privacy protections.",
     ],
   },
   {
-    heading: "Storage and security",
+    heading: "6. Cross-Border Data Transfers",
     body: [
-      "We store personal data using measures appropriate to the sensitivity of the data and the risks involved. Access is limited to people who need it for their role.",
-      "No method of transmission or storage is completely secure. We work to reduce risk and to respond if an incident occurs.",
+      "Victaman operates from India and delivers consented datasets to global AI and robotics teams (including in the United States, the European Union, the United Kingdom, and APAC). International transfers of personal data and consented datasets comply with all applicable laws, including any central government transfer restrictions notified under the DPDP Act, 2023, encrypted transfer protocols, and appropriate contractual safeguards such as EU Standard Contractual Clauses (SCCs) where applicable.",
     ],
   },
   {
-    heading: "Retention",
+    heading: "7. Data Retention",
     body: [
-      "We keep personal data for as long as needed for the purpose and as required by law. When it is no longer needed we delete or anonymise it where reasonably practicable.",
-      "Contributed recordings and related project records may be retained for delivery, quality review, audit and contractual reasons for as long as needed for those purposes and as required by law.",
+      "We retain personal data only as long as necessary to fulfill its documented purpose and legal obligations, deleting or anonymizing it thereafter where reasonably practicable.",
+      "**Category-Specific Retention Schedule:**",
+      {
+        items: [
+          "**Website & Business Inquiries:** Retained for up to 24 months after the last meaningful interaction unless an ongoing business relationship is established.",
+          "**KYC/KYB, Financial, Tax & Device Custody Records:** Retained for the duration of the engagement and for statutory audit/tax periods under Indian law (typically 7 to 8 years).",
+          "**Consented AI Datasets & Provenance Records:** Retained in accordance with project-specific retention terms (retention_until metadata), active enterprise license obligations, and de-identification status. Rules governing consent withdrawal are detailed in our Consent & Data Rights policy (https://www.victaman.com/consent-data-rights).",
+        ],
+      },
     ],
   },
   {
-    heading: "Your rights",
+    heading: "8. Data Storage and Security",
     body: [
-      "Under the DPDP Act you may have rights to access information about your personal data, seek correction and erasure, withdraw consent where processing is based on consent, nominate another person in certain cases, and seek grievance redressal.",
-      `To make a request, email ${site.email} with the subject “Data rights request”. We may need to verify your identity before responding. More detail is on our Consent and data rights page.`,
+      "We implement administrative, technical, and physical safeguards appropriate to the sensitivity of the data, restricting access strictly to authorized personnel on a need-to-know basis, and maintaining incident response readiness while recognizing that no system is completely immune to risk.",
+      "Specific controls aligned with Section 43A of India's Information Technology Act, 2000 and industry best practices include TLS encryption in transit, encryption at rest, role-based access control (RBAC), encrypted batch transfers to buyer or Victaman cloud buckets, serialized hardware access tracking, and audit logging.",
     ],
   },
   {
-    heading: "Cookies and analytics",
+    heading: "9. Children's Privacy (18+ Strict Policy)",
     body: [
-      "We use basic, minimal cookies and similar technologies that help the site work and give us a simple view of traffic (for example pages visited). We do not use these tools to build detailed advertising profiles.",
-      "You can control cookies through your browser settings. Blocking some cookies may affect how the site works.",
+      "Our website, collection partner programs, and Services are strictly limited to individuals aged 18 years or older. We do not knowingly collect personal data or capture media from minors. If we discover that data from an individual under 18 has been collected without valid legal authorization, we will immediately quarantine and permanently delete it.",
     ],
   },
   {
-    heading: "Children",
+    heading: "10. Your Privacy Rights",
     body: [
-      "We do not knowingly collect personal data from children without verifiable parental consent. If you believe a child has provided us data without such consent, contact us and we will take appropriate steps.",
+      "Depending on your jurisdiction—including India (DPDP Act, 2023), the EU/UK (GDPR), and California/US states (CCPA/CPRA)—you have rights to access, correct, update, or erase your personal data, withdraw consent, nominate a representative (under Indian law), and seek grievance redressal. Detailed procedures, timelines, and dataset withdrawal boundaries are published at https://www.victaman.com/consent-data-rights.",
     ],
   },
   {
-    heading: "Changes",
+    heading: "11. Cookies and Analytics",
     body: [
-      "We may update this Privacy Policy from time to time. The “Last updated” date at the top of the page will change when we do. Continued use of the site after an update means you should review the revised text.",
+      "We use strictly necessary cookies to support core website navigation, form security, and session integrity, as well as optional analytics cookies to measure site performance. You can control or disable non-essential cookies via your browser settings or our website cookie banner preferences.",
     ],
   },
   {
-    heading: "Contact",
+    heading: "12. Grievance Officer and Contact Details",
     body: [
-      `For privacy questions or data-rights requests, write to ${site.email}. ${site.legalName}, Bengaluru, India.`,
+      "Pursuant to the DPDP Act, 2023 and the Information Technology Act, 2000, please direct privacy inquiries, rights requests, or grievances to:",
+      {
+        items: [
+          "**Legal Entity:** Victaman Services Private Limited",
+          `**Grievance Officer:** ${site.grievanceOfficer}`,
+          "**Privacy Email:** privacy@victaman.com (CC: info@victaman.com)",
+          `**Registered Office:** ${site.registeredOffice}`,
+        ],
+      },
+    ],
+  },
+  {
+    heading: "13. Changes to This Privacy Policy",
+    body: [
+      "We may update this Privacy Policy periodically to reflect operational, technical, or legal developments. The \"Effective Date\" above reflects the latest revision, and material changes will be highlighted on our website or communicated directly where required by law.",
     ],
   },
 ];
@@ -102,7 +132,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Legal"
       h1="Privacy Policy"
       lead="How we collect, use and protect personal data when you visit our site, enquire as a buyer, or contribute as a collection partner."
-      updated="8 December 2026"
+      effectiveDate="December 23, 2026"
       sections={sections}
     />
   );

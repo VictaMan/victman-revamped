@@ -10,60 +10,118 @@ export const metadata: Metadata = {
 
 const sections: LegalSection[] = [
   {
-    heading: "How contributors give consent",
+    heading: "1. Our Consent-First Commitment",
     body: [
-      "Before any recording, we seek informed, specific consent from contributors. Consent is explained in a language the contributor understands, covering what will be captured, why, and how it may be used.",
-      "We do not rely on vague or bundled consent for capture. Contributors should have a clear chance to ask questions and to decline before recording starts.",
-      "Consent may be recorded in writing, digitally or by another auditable method suited to the project. A record is kept for as long as needed for the purpose and as required by law.",
+      "At Victaman Services Private Limited, trustworthy AI depends on transparent, verifiable human consent. Every physical-world, egocentric/exocentric video, Indian-language speech, image, desk-workflow, and robotics dataset produced through Victaman follows a Consent-First Framework aligned with India's Digital Personal Data Protection Act, 2023 (\"DPDP Act\"), the EU/UK GDPR, and US state privacy laws (including CCPA/CPRA). We do not scrape unauthorized personal media from the public web, and we strictly prohibit covert or non-consensual data capture across our entire supply network.",
     ],
   },
   {
-    heading: "What consent covers",
+    heading: "2. How Contributor Consent Works",
     body: [
-      "Consent typically covers the purpose of the project (for example building AI training datasets); the types of data involved (such as video, speech, images, screen recordings and related metadata); and sharing with buyers as part of agreed datasets.",
-      "Project briefs and consent materials describe the scope for that engagement. If the purpose or sharing changes in a material way, we seek fresh consent where required.",
+      "Before any capture begins, Victaman requires free, specific, informed, and unambiguous consent explained in a language the contributor understands—clearly setting out what will be recorded, why it is collected, and how it will be used. We never rely on vague or bundled consent, and contributors are always given an opportunity to ask questions or decline before recording starts. Consent is documented in writing, digitally, or through another auditable method and retained as required by law.",
+      "Enhanced Operational Safeguards:",
+      {
+        items: [
+          "Granular Separation: Consent for AI capture and commercial dataset licensing is collected separately from website browsing, partner registration, or marketing communications.",
+          "Provenance Linkage: Each capture session is systematically linked through pseudonymized identifiers (participant_id and consent_record_id) to a timestamped, auditable consent record that travels with dataset provenance metadata.",
+          "Supply Partner Verification: Where field workers are engaged through a Supply Partner agency, the agency is contractually required to collect and verify individual informed consent prior to hardware dispatch and shift start, subject to Victaman audit.",
+          "Strict 18+ Participation: Data collection is restricted strictly to consenting adults aged 18 years or older, verified during onboarding.",
+        ],
+      },
     ],
   },
   {
-    heading: "Bystanders and property owners",
+    heading: "3. Scope of Consented AI Use",
     body: [
-      "Where a capture may include other people or private property, we take steps appropriate to the setting — for example seeking permissions, choosing locations and framing carefully, or redacting and blurring faces, identifiers and sensitive details where needed.",
-      "Contributors are briefed on when to pause, avoid or flag content that should not be included. Buyers receive datasets prepared according to the agreed protocol.",
+      "Project-specific consent notices cover the purpose of the collection (building, evaluating, and improving AI and robotics models), the exact modalities involved (such as egocentric/exocentric video, speech, images, screen recordings with mouse/keyboard logs, robotics demonstrations, and metadata), and sharing with Enterprise Buyers as part of agreed datasets. If the purpose or sharing scope changes materially, Victaman obtains fresh consent where required.",
+      "Where explicit project consent is granted, Victaman and vetted Enterprise Clients are authorized to curate, annotate, redact, license, and use the consented data globally for training, fine-tuning, validating, and deploying artificial intelligence, machine learning, computer vision, speech, and embodied AI systems strictly within the boundaries of the signed Consent Notice and our Privacy Policy (https://www.victaman.com/privacy-policy).",
     ],
   },
   {
-    heading: "Withdrawing consent",
+    heading: "4. Bystanders, Property Owners, and Desk-Work Safeguards",
     body: [
-      "Withdrawing consent should be as easy as giving it. Contact us using the details below and tell us which project or contribution you mean.",
-      "Withdrawal stops future use based on that consent, subject to law and to processing that is no longer based on consent (for example where we must retain records). It may not undo datasets already delivered to buyers under a prior valid consent, but we will explain what we can do in your case.",
+      "Where real-world capture may involve other people or private locations (homes, shops, workshops, or workplaces), Victaman applies setting-appropriate protections: obtaining property-owner permissions (capture_location_permission), selecting controlled framing, briefing contributors on when to pause or flag sensitive moments, and blurring or redacting faces, identifiers, and sensitive details in accordance with project protocols.",
+      "Desk & Digital Capture Safeguards: For screen, form, and document workflows, Victaman requires the use of dedicated test accounts, synthetic or sample documents, or protocol-enforced redaction so that personal customer records or confidential third-party data are excluded from delivered datasets. For operational details on redaction and encrypted transfer, see our Data Security & Privacy overview at https://www.victaman.com/data-security-privacy (note: signed project contracts and consent notices control each engagement).",
     ],
   },
   {
-    heading: "Rights under the DPDP Act",
+    heading: "5. Summary of Your Data Rights",
     body: [
-      "Under India’s Digital Personal Data Protection Act, 2023, individuals may have rights including: access to information about their personal data; correction and erasure; grievance redressal; and nominating another person to exercise rights in certain circumstances.",
-      "These rights may be subject to conditions and exceptions in the Act and related rules. We will respond as required by law.",
+      {
+        columns: ["Jurisdiction / Law", "Your Core Data Rights"],
+        rows: [
+          {
+            label: "India — DPDP Act, 2023 (Data Principals)",
+            lines: [
+              "Access: Request a summary of personal data processed, processing activities, and entities with whom it has been shared.",
+              "Correction & Updating: Correct inaccurate or misleading details and complete incomplete records.",
+              "Erasure: Request deletion of personal data no longer required or following consent withdrawal.",
+              "Withdraw Consent: Withdraw consent as easily as it was given.",
+              "Grievance Redressal: Obtain timely resolution via our Grievance Officer.",
+              "Nomination: Nominate another individual to exercise your rights in case of death or incapacity.",
+              "(All subject to statutory conditions and exceptions under the DPDP Act and Rules.)",
+            ],
+          },
+          {
+            label: "EU / UK — GDPR (Data Subjects)",
+            lines: [
+              "Right of access, rectification, erasure (\"right to be forgotten\"), restriction of processing, data portability, objection to processing, withdrawal of consent, and right to lodge a complaint with a supervisory authority.",
+            ],
+          },
+          {
+            label: "California & US States — CCPA / CPRA",
+            lines: [
+              "Right to know/access personal information collected or disclosed, right to delete, right to correct inaccurate personal information, right to opt out of \"sale\" or \"sharing\", right to limit use of sensitive personal information, and right to non-discrimination for exercising privacy rights.",
+            ],
+          },
+        ],
+      },
     ],
   },
   {
-    heading: "How to make a request",
+    heading: "6. Withdrawing Consent: How It Works for AI Datasets",
     body: [
-      `Email ${site.email} with the subject “Data rights request”. Include enough detail for us to identify you and the request (for example the project name, dates or contact details used at registration).`,
-      "We may ask for further information to verify your identity and to locate the relevant records. We aim to handle requests promptly and within any timelines set by law.",
+      "Withdrawing consent is designed to be as straightforward as giving it. Contact us with your project or contribution details; withdrawal stops future consent-based processing without affecting the lawfulness of prior processing or mandatory statutory record retention.",
+      "Step-by-Step Impact of Consent Withdrawal:",
+      {
+        ordered: true,
+        items: [
+          "Immediate Halt on Future Use: Upon verifying your request, we immediately stop collecting new data from you and exclude your identifiable raw recordings from any future dataset compilations or licenses.",
+          "Erasure of Identifiable Active Records: We permanently delete your identifiable raw media files and contributor profile data from our active systems, retaining only minimal KYC, tax, invoice, and payout records required by Indian financial and audit statutes.",
+          "Downstream Licensee Suppression Notice: Where identifiable raw recordings were previously delivered to an Enterprise Client under a contract supporting suppression propagation, Victaman will transmit a formal deletion/suppression notice to the applicable licensee.",
+          "Technical & Legal Boundaries: Consent withdrawal does not retroactively apply to: (a) irreversibly anonymized datasets from which you can no longer be reasonably identified; or (b) machine-learning model weights and parameters already trained prior to withdrawal, because individual training examples cannot be technically isolated or extracted from trained neural weights.",
+        ],
+      },
     ],
   },
   {
-    heading: "Grievance redressal",
+    heading: "7. How to Exercise Your Rights & Response Timelines",
     body: [
-      `If you have a concern about how we handle your personal data, write to ${site.email} and describe the issue. We will review and respond.`,
-      "If you are not satisfied with our response, you may have the right to approach the Data Protection Board of India as provided under the DPDP Act and applicable rules.",
+      "Submit requests via email with the subject line \"Data Rights Request\" (specifying Access, Correction, Erasure, Nomination, or Consent Withdrawal) along with sufficient details to locate your records—such as your full name, registered email/phone, relationship to Victaman (Website Visitor, Contributor, Supply Partner Worker, or Enterprise Contact), and any Contributor ID, project name, or capture dates. We verify identity before acting on requests to prevent unauthorized disclosure.",
+      "Submission Channel & SLAs:",
+      {
+        items: [
+          "Email: privacy@victaman.com (CC: info@victaman.com)",
+          "Acknowledgment SLA: Within 72 hours of receipt.",
+          "Resolution SLA: Within 30 days of identity verification (or any shorter statutory timeline prescribed under the DPDP Act, 2023 or applicable law).",
+          "No Fee: Exercising your rights is free of charge, except where requests are manifestly unfounded or excessive as permitted by law.",
+        ],
+      },
     ],
   },
   {
-    heading: "How we handle data in projects",
+    heading: "8. Grievance Redressal and Escalation",
     body: [
-      "For a practical overview of consent, redaction, access controls and delivery practices on collection projects, see our Data security and privacy page at /data-security-privacy.",
-      "That page complements this summary; project-specific consent and contracts control each engagement.",
+      "If you have any concern regarding how Victaman handles your consent or personal data, please contact us first so we can investigate and resolve the issue promptly. If you remain unsatisfied with our response, you have the right to escalate your grievance to the Data Protection Board of India under the DPDP Act, 2023 or, if residing outside India, to your local data protection supervisory authority.",
+      "Designated Grievance Officer:",
+      {
+        items: [
+          `Grievance Officer: ${site.grievanceOfficer}`,
+          "Entity: Victaman Services Private Limited",
+          "Email: privacy@victaman.com / info@victaman.com",
+          `Registered Office: ${site.registeredOffice}`,
+        ],
+      },
     ],
   },
 ];
@@ -72,9 +130,9 @@ export default function ConsentDataRightsPage() {
   return (
     <LegalPage
       eyebrow="DPDP Act"
-      h1="Consent and data rights"
+      h1="Consent & Data Rights"
       lead="How contributors consent to capture, what that consent covers, and how to exercise rights under India’s DPDP Act."
-      updated="8 December 2026"
+      effectiveDate="December 23, 2026"
       sections={sections}
     />
   );
