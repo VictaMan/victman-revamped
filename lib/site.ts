@@ -5,6 +5,9 @@ export const site = {
   cin: "U93090KA2018PTC119862",
   url: "https://www.victaman.com",
   email: "hello@victaman.com",
+  /** Shown on the legal pages. */
+  grievanceOfficer: "Uday Mishra",
+  registeredOffice: "2nd Floor, Regent Insignia, Obeya Tulip, Mahakavi Vemana Rd, KHB Block, 4th Block, Koramangala, Bengaluru 560095",
   locality: "Bengaluru",
   region: "Karnataka",
   country: "IN",
